@@ -1,4 +1,4 @@
-"""Erzeugt das digital ausfüllbare Woche-3-Worksheet als kompakten Themen-Quickguide."""
+"""Erzeugt das digital ausfüllbare Woche-3-Worksheet zu den Content-Säulen."""
 from pathlib import Path
 
 from reportlab.lib.colors import HexColor, white
@@ -88,14 +88,14 @@ def mindmap_card(pdf, title, name, x, top, width=205, height=78):
 
 
 pdf = canvas.Canvas(str(OUT), pagesize=A4)
-pdf.setTitle("easy yapping | Woche 3 | Quickguide: Deine Themenpalette")
+pdf.setTitle("easy yapping | Woche 3 | Worksheet: Deine Content-Säulen")
 pdf.setAuthor("EXPERTENBUCH Akademie")
 
 # Seite 1: kurzer Einstieg, Themenauswahl und die gewünschte Illustration.
 header(pdf)
 pdf.setFillColor(PINK)
 pdf.setFont("Helvetica-Bold", 26)
-pdf.drawString(X, H - 76, "Quickguide: Deine Themenpalette")
+pdf.drawString(X, H - 76, "Worksheet: Deine Content-Säulen")
 pdf.setStrokeColor(PINK)
 pdf.setLineWidth(1.8)
 pdf.line(X, H - 91, X + 335, H - 91)
@@ -103,9 +103,9 @@ pdf.drawImage(ImageReader(str(ILLUSTRATION)), 334, H - 220, width=194, height=13
 
 y = H - 132
 for text in (
-    "Deine authentische Themenpalette ist größer, als du vielleicht denkst.",
-    "Sammle auf der nächsten Seite alles, worüber du gern sprechen kannst: fachlich, persönlich und mit deiner eigenen Haltung.",
-    "Noch nicht sortieren. Erst einmal darf alles hinein, was zu dir, deinem Business und den Menschen passt, die du erreichen möchtest.",
+    "Dieses Worksheet hilft dir, die Themen zu entdecken, für die du im Außen stehen möchtest.",
+    "Du arbeitest hier nicht an einzelnen Reel-Ideen. Du entwickelst eine Themenlandkarte, die fachlich, persönlich und unverwechselbar zu dir passt.",
+    "Nutze die Mindmap auf der nächsten Seite: erst sammeln, dann deine drei Content-Säulen auswählen.",
 ):
     y = paragraph(pdf, text, BODY, y, width=285)
     y -= 13
@@ -117,21 +117,21 @@ pdf.setFillColor(INK)
 pdf.setFont("Helvetica-Bold", 11)
 pdf.drawString(X + 14, card_top - 19, "So geht's:")
 pdf.setFont("Helvetica", 10)
-pdf.drawString(X + 14, card_top - 39, "1. Mindmap ausfüllen.  2. Drei Themen auswählen.  3. Deinen nächsten Reel-Impuls notieren.")
+pdf.drawString(X + 14, card_top - 39, "1. Mindmap ausfüllen.  2. Drei Content-Säulen auswählen.  3. Deine Positionierung festhalten.")
 pdf.drawString(X + 14, card_top - 59, "Die Felder sind direkt im PDF ausfüllbar.")
 
 y = 370
 pdf.setFillColor(PINK)
 pdf.setFont("Helvetica-Bold", 18)
-pdf.drawString(X, y, "Meine drei Themen für die nächsten Reels")
+pdf.drawString(X, y, "Meine drei Content-Säulen")
 y -= 28
 pdf.setFillColor(INK)
 pdf.setFont("Helvetica", 10.2)
-pdf.drawString(X, y, "Komm nach deiner Mindmap hierher zurück und wähle aus, womit du starten möchtest.")
+pdf.drawString(X, y, "Komm nach deiner Mindmap hierher zurück und wähle die Themen, die deine Sichtbarkeit langfristig prägen sollen.")
 y -= 28
-y = labelled_field(pdf, "Thema 1", "thema_1", y)
-y = labelled_field(pdf, "Thema 2", "thema_2", y)
-labelled_field(pdf, "Thema 3", "thema_3", y)
+y = labelled_field(pdf, "Content-Säule 1", "content_saeule_1", y)
+y = labelled_field(pdf, "Content-Säule 2", "content_saeule_2", y)
+labelled_field(pdf, "Content-Säule 3", "content_saeule_3", y)
 footer(pdf, 1)
 pdf.showPage()
 
@@ -139,10 +139,10 @@ pdf.showPage()
 header(pdf)
 pdf.setFillColor(PINK)
 pdf.setFont("Helvetica-Bold", 25)
-pdf.drawString(X, H - 76, "Deine Themen-Mindmap")
+pdf.drawString(X, H - 76, "Deine Themenlandkarte")
 pdf.setFillColor(INK)
 pdf.setFont("Helvetica", 10.2)
-pdf.drawString(X, H - 104, "Notiere Stichworte, konkrete Fragen, Geschichten oder Erfahrungen. Alles darf erst einmal hinein.")
+pdf.drawString(X, H - 104, "Notiere Fachwissen, Fragen, Erfahrungen und Haltungen, die Menschen mit dir verbinden sollen.")
 
 center_x = W / 2
 center_y = 405
@@ -157,11 +157,11 @@ for start, end in (
 ):
     pdf.line(start[0], start[1], end[0], end[1])
 
-mindmap_card(pdf, "Das weiß und kann ich", "wissen_und_koennen", 170, 655, width=255)
-mindmap_card(pdf, "Dabei unterstütze ich Menschen", "unterstuetzung", 38, 540)
-mindmap_card(pdf, "Diese Fragen höre ich oft", "haeufige_fragen", 352, 540)
-mindmap_card(pdf, "Dafür stehe ich", "haltung", 38, 370)
-mindmap_card(pdf, "Das prägt mich persönlich", "persoenlich", 352, 370)
+mindmap_card(pdf, "Was ich fachlich mitbringe", "fachwissen", 170, 655, width=255)
+mindmap_card(pdf, "Menschen und Themen, die ich begleite", "begleitung", 38, 540)
+mindmap_card(pdf, "Fragen und Hürden, die ich oft sehe", "fragen_und_huerden", 352, 540)
+mindmap_card(pdf, "Meine Haltung und mein Blick auf die Dinge", "haltung", 38, 370)
+mindmap_card(pdf, "Erfahrungen, Interessen und mein Alltag", "persoenlich", 352, 370)
 
 pdf.setFillColor(PINK)
 pdf.circle(center_x, center_y, 56, fill=1, stroke=0)
@@ -172,11 +172,11 @@ pdf.drawCentredString(center_x, center_y - 12, "Themen")
 
 pdf.setFillColor(PINK)
 pdf.setFont("Helvetica-Bold", 15)
-pdf.drawString(X, 228, "Mein nächster Reel-Impuls")
+pdf.drawString(X, 228, "Dafür möchte ich stehen")
 pdf.setFillColor(INK)
 pdf.setFont("Helvetica", 10)
-pdf.drawString(X, 209, "Worüber möchte ich als Nächstes sprechen?")
-field(pdf, "naechster_reel_impuls", X, 195, WIDTH, 95)
+pdf.drawString(X, 209, "Wenn jemand neu auf mein Profil kommt, soll klar werden: Dafür stehe ich.")
+field(pdf, "dafuer_moechte_ich_stehen", X, 195, WIDTH, 95)
 footer(pdf, 2)
 pdf.showPage()
 pdf.save()
