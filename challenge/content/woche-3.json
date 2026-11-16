@@ -1,0 +1,61 @@
+{
+  "week": 3,
+  "title": "Deine authentische Themenpalette zeigen",
+  "tasks": [
+    {
+      "day": 15,
+      "title": "Halbzeit",
+      "paragraphs": [
+        "Heute ist Halbzeit - 15 Tage von meiner 30-tägigen Yapping Challenge sind rum… falls du in dieser Zeit hier zum ersten Mal reingeschaut hast - mein Name ist [dein Name] und auf diesem Kanal geht es um die Themen xxx, xxx und xxx und meine Sicht als xxx darauf. Ich teile Erfahrungen aus meiner xxx Praxis, gebe dir Antworten auf die meistgestellten Fragen und verschenke Tipps, die dir bei xxx wahrscheinlich sehr gut helfen können"
+      ]
+    },
+    {
+      "day": 16,
+      "title": "Häufig gestellte Frage",
+      "paragraphs": [
+        "Nimm eine Frage auf, die dir aus deiner Zielgruppe immer wieder begegnet. Beantworte sie klar und in deinen Worten. Lade anschließend dazu ein, dir für weitere tägliche Impulse zu deinem Thema zu folgen."
+      ],
+      "example": "„Eine Frage, die mir wirklich oft gestellt wird, ist … Meine Antwort darauf ist folgende: … [Antwort]. Folge mir gern für tägliche Impulse zum Thema xy.“"
+    },
+    {
+      "day": 17,
+      "title": "News teilen & Tipp daraus",
+      "paragraphs": [
+        "Erzähle einen Fakt aus einer Studie, die du gerade gelesen hast, eine neue wissenschaftliche Erkenntnis, die du von einem Seminar mitbringst. Zeig uns, womit du dich gerade beschäftigst, was dich begeistert, was dich erstaunt und gib abschließend einen konkreten Tipp für den Zuschauer zu diesem Thema."
+      ],
+      "example": "„Wusstest du, dass…“ oder „Schätz mal, wie viele…“"
+    },
+    {
+      "day": 18,
+      "title": "Insight aus dieser Woche",
+      "paragraphs": [
+        "Teile eine Begegnung, ein Learning, eine gestellte Frage oder eine Situation - aus deiner Arbeit, einem Coaching oder deinem Alltag. Erzähl, was passiert ist, welchen Gedanken du daraus mitgenommen hast und warum du gerade das jetzt mit dem Publikum teilst."
+      ],
+      "example": "„Was mich diese Woche sehr bewegt hat…“, „Was mich gerade wirklich aufregt…“"
+    },
+    {
+      "day": 19,
+      "title": "Stimmt nicht",
+      "paragraphs": [
+        "Was wird in deiner Branche erzählt, was deiner Ansicht nach nicht stimmt. Erzähle, warum du findest, dass das völliger Quatsch ist, was im Gegensatz dazu wirklich stimmt und warum dich das aufregt/traurig macht. Du kannst dir auch einen Mythos schnappen, der sich hartnäckig hält und ihn in knackigen Worten widerlegen."
+      ],
+      "example": "„Ich höre immer wieder (auf Social Media), dass … „"
+    },
+    {
+      "day": 20,
+      "title": "Podcastempfehlung",
+      "paragraphs": [
+        "Stell einen Podcast mit Bezug zu deiner Arbeit vor: ein Lieblingspodcast, einer, der dich schon lange begleitet, oder deine neueste Podcastentdeckung.",
+        "Warum gerade dieser Podcast? Warum ist er dir wichtig, und was macht er mit dir? Am besten stellst du eine konkrete Podcastfolge daraus vor, damit du konkreter auf das Thema Bezug nehmen kannst."
+      ]
+    },
+    {
+      "day": 21,
+      "title": "Tu das",
+      "paragraphs": [
+        "Sag, was man bei xx tun soll oder anstelle von xxx. Poste eine Empfehlung für ein spezielles, kleines Problem, dass deine Kunden häufig haben. Sag erst kurz, was man tun soll, dann beschreibe das Problem und erzähle, dass du das bei den Menschen, die zu dir kommen, häufig siehst. Dann beschreibst du deinen Tipp ausführlicher."
+      ],
+      "example": "„Tu das, wenn du xxx… Das ist die beste Option, um zu xxx… Bei meinen Kunden wirkt das Wunder… Achte darauf, dass…. “"
+    }
+  ]
+}
