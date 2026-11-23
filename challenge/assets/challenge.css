@@ -92,3 +92,6 @@
 .week-archive__details[open]>summary i{transform:rotate(45deg);border-color:var(--pink);color:var(--pink)}
 .week-archive__content>.section{scroll-margin-top:5rem}
 @media(max-width:620px){.week-archive__details>summary{padding:1.25rem}.week-archive__description{padding-right:.3rem}.week-archive__details>summary i{width:2rem;height:2rem}}
+
+/* Zusatzmaterialien bleiben direkt beim Wochen-Worksheet. */
+.week-resource--worksheet{align-content:start}.week-resource__extras{display:grid;gap:.6rem;padding-top:1rem;border-top:1px solid rgba(171,46,108,.2)}.week-resource__extras p{margin:0;color:var(--pink);font-family:var(--display);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.week-resource__extras .button{width:100%;min-height:2.8rem;margin:0;font-size:.78rem}@media(min-width:760px){.week-resource__extras{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.week-resource__extras p{grid-column:1/-1}}
