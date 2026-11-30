@@ -17,6 +17,7 @@ OUT = ROOT / "assets/easy-yapping_Abschluss-Workbook.pdf"
 FONTS = Path("/Users/chris/Documents/MAX OS/Technische Repositories/NEXT-CHAPTER-Landingpage/assets/fonts")
 IMAGES = ROOT / "assets/images"
 COVER_GRAPHIC = IMAGES / "final-workbook-cover-lips-content-v2.png"
+COVER_APPROVED_PREVIEW = IMAGES / "final-workbook-cover-approved-preview.png"
 ROUTINE_GRAPHIC = IMAGES / "final-workbook-sketchnote-routine-entwurf.png"
 WEEK_PDFS = tuple(ROOT / "assets" / f"worksheet-woche-{week}.pdf" for week in range(1, 5))
 
@@ -132,23 +133,23 @@ def build_initial(path):
     pdf.setAuthor("EXPERTENBUCH Akademie")
 
     # 1 · Cover
+    # Die freigegebene Cover-Komposition bleibt als Bild erhalten; die beiden
+    # aktualisierten Textzeilen werden bewusst darüber gesetzt.
+    pdf.drawImage(ImageReader(str(COVER_APPROVED_PREVIEW)), 0, 0, width=W, height=H, mask="auto")
     pdf.setFillColor(PINK)
-    pdf.roundRect(X, H - 61, 155, 25, 4, fill=1, stroke=0)
+    pdf.roundRect(X, H - 52, 155, 25, 4, fill=1, stroke=0)
     pdf.setFillColor(white)
     pdf.setFont("Montserrat-Bold", 9.1)
-    pdf.drawCentredString(X + 77.5, H - 53, "Easy Yapping Book")
+    pdf.drawCentredString(X + 77.5, H - 44, "Easy Yapping Book")
+    # Die ursprüngliche Unterzeile und Linie werden ersetzt.
+    pdf.setFillColor(white)
+    pdf.rect(X - 5, 434, WIDTH + 10, 76, fill=1, stroke=0)
     pdf.setFillColor(INK)
-    pdf.setFont("Montserrat-Bold", 78)
-    pdf.drawString(X, H - 162, "Echt.")
-    pdf.drawString(X, H - 248, "Entspannt.")
-    pdf.drawString(X, H - 334, "Routiniert.")
     pdf.setFont("Raleway-SemiBold", 34)
-    pdf.drawString(X, H - 387, "easy yapping for female brands")
+    pdf.drawString(X, 467, "easy yapping for female brands")
     pdf.setStrokeColor(PINK)
     pdf.setLineWidth(2.2)
-    pdf.line(X, H - 412, W - X, H - 412)
-    image(pdf, COVER_GRAPHIC, X - 4, 106, WIDTH + 8, 273)
-    cover_footer(pdf)
+    pdf.line(X, 438, W - X, 438)
     pdf.showPage()
 
     # 2 · Rückblick
