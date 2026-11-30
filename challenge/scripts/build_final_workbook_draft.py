@@ -217,7 +217,7 @@ def build_middle(path):
     pdf.setFillColor(PINK)
     pdf.setFont("Raleway-Bold", 14.5)
     pdf.drawString(X, 540, "Drei Beispiele")
-    card(pdf, X, 517, 155, 106, "Kauf", "„Das ist gerade genau das Richtige für dich? Klick hier und du bist dabei.“")
+    card(pdf, X, 517, 155, 106, "Kauf", "„Das passt grad perfekt für dich? Klick hier und du bist dabei.“")
     card(pdf, X + 167, 517, 155, 106, "Direktnachricht", "„Schreib mir gern eine DM/PN. Dann schnacken wir drüber.“")
     card(pdf, X + 334, 517, 155, 106, "Anmeldung", "„Die Anmeldung ist offen. Bist du dabei?“")
     card(pdf, X, 385, WIDTH, 86, "Worauf du achten kannst", "Sag, was der nächste Schritt ist. Lass Spielraum, wenn eine Entscheidung Zeit braucht. Und wähle Wörter, die du auch im Gespräch benutzen würdest.")
