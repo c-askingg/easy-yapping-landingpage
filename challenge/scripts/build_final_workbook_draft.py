@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/easy-yapping_Abschluss-Workbook.pdf"
 FONTS = Path("/Users/chris/Documents/MAX OS/Technische Repositories/NEXT-CHAPTER-Landingpage/assets/fonts")
 IMAGES = ROOT / "assets/images"
-COVER_GRAPHIC = IMAGES / "final-workbook-cover-lips-content.png"
+COVER_GRAPHIC = IMAGES / "final-workbook-cover-lips-content-v2.png"
 ROUTINE_GRAPHIC = IMAGES / "final-workbook-sketchnote-routine-entwurf.png"
 WEEK_PDFS = tuple(ROOT / "assets" / f"worksheet-woche-{week}.pdf" for week in range(1, 5))
 
@@ -138,16 +138,16 @@ def build_initial(path):
     pdf.setFont("Montserrat-Bold", 9.1)
     pdf.drawCentredString(X + 77.5, H - 53, "Easy Yapping Book")
     pdf.setFillColor(INK)
-    pdf.setFont("Montserrat-Bold", 50)
-    pdf.drawString(X, H - 142, "Echt.")
-    pdf.drawString(X, H - 198, "Entspannt.")
-    pdf.drawString(X, H - 254, "Routiniert.")
-    pdf.setFont("Raleway-SemiBold", 13.2)
-    pdf.drawString(X, H - 289, "easy yapping for female brands")
+    pdf.setFont("Montserrat-Bold", 78)
+    pdf.drawString(X, H - 162, "Echt.")
+    pdf.drawString(X, H - 248, "Entspannt.")
+    pdf.drawString(X, H - 334, "Routiniert.")
+    pdf.setFont("Raleway-SemiBold", 34)
+    pdf.drawString(X, H - 387, "easy yapping for female brands")
     pdf.setStrokeColor(PINK)
     pdf.setLineWidth(2.2)
-    pdf.line(X, H - 305, W - X, H - 305)
-    image(pdf, COVER_GRAPHIC, X - 4, 145, WIDTH + 8, 245)
+    pdf.line(X, H - 412, W - X, H - 412)
+    image(pdf, COVER_GRAPHIC, X - 4, 106, WIDTH + 8, 273)
     cover_footer(pdf)
     pdf.showPage()
 
