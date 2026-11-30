@@ -2,7 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from pypdf import PdfWriter
+from pypdf import PdfReader, PdfWriter
 from reportlab.lib.colors import HexColor, white
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
@@ -51,11 +51,13 @@ def paragraph(pdf, text, style, top, width=WIDTH, x=X):
 
 def footer(pdf, page):
     pdf.setFillColor(INK)
-    pdf.rect(0, 0, W, 13, fill=1, stroke=0)
+    # 26 pt überdecken zugleich die Footer der unverändert übernommenen
+    # Worksheets, sodass das Buch durchgehend nur einen Footer hat.
+    pdf.rect(0, 0, W, 26, fill=1, stroke=0)
     pdf.setFillColor(white)
-    pdf.setFont("Montserrat", 6.2)
-    pdf.drawString(X, 4, "© ONE LIFE GMBH | EXPERTENBUCH AKADEMIE")
-    pdf.drawRightString(W - X, 4, f"easy yapping book · {page}")
+    pdf.setFont("Montserrat", 6.5)
+    pdf.drawString(X, 8, "© ONE LIFE GMBH | EXPERTENBUCH AKADEMIE")
+    pdf.drawRightString(W - X, 8, f"easy yapping book · {page}")
 
 
 def header(pdf, page, label, title, subtitle=None):
@@ -125,6 +127,13 @@ def cover_footer(pdf):
     pdf.setFillColor(INK)
     pdf.setFont("Montserrat-Bold", 9)
     pdf.drawCentredString(W / 2, 44, "EXPERTENBUCH AKADEMIE")
+
+
+def build_footer_overlay(path, page):
+    """Legt den gemeinsamen Buch-Footer über importierte und eigene Seiten."""
+    pdf = canvas.Canvas(str(path), pagesize=A4)
+    footer(pdf, page)
+    pdf.save()
 
 
 def build_initial(path):
@@ -328,6 +337,12 @@ with TemporaryDirectory(prefix="easy-yapping-workbook-") as directory:
     writer = PdfWriter()
     for section in (initial, WEEK_PDFS[0], WEEK_PDFS[1], WEEK_PDFS[2], middle, WEEK_PDFS[3], end):
         writer.append(str(section))
+    # Auch die unverändert übernommenen Wochen-Worksheets bekommen denselben
+    # Footer wie die eigens gestalteten Buchseiten. Das Cover bleibt frei.
+    for page_number, page in enumerate(writer.pages[1:], start=2):
+        footer_overlay = temporary / f"footer-{page_number}.pdf"
+        build_footer_overlay(footer_overlay, page_number)
+        page.merge_page(PdfReader(str(footer_overlay)).pages[0], over=True)
     writer.add_metadata({"/Title": "easy yapping book", "/Author": "EXPERTENBUCH Akademie"})
     with OUT.open("wb") as stream:
         writer.write(stream)
