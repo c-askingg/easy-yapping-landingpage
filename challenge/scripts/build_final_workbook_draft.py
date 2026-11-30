@@ -181,16 +181,16 @@ def build_middle(path):
     # 11 · Roter Faden
     header(pdf, 11, "Dein Aufbau", "Dein roter Faden fürs Yapping", "Du musst nichts auswendig lernen. Ein Einstieg, ein Gedanke und ein Schluss helfen dir, beim Sprechen bei deinem Thema zu bleiben.")
     steps = (
-        ("1 · Hook", "Ein Einstieg, der ein Thema, eine Reibung oder eine Situation sofort klar macht."),
-        ("2 · Story + Kontext", "Was ist passiert? Worum geht es? Gib dem Gedanken einen konkreten Rahmen."),
-        ("3 · Learning", "Was ist deine Erkenntnis? Fasse sie in einem Satz zusammen."),
+        ("1 · Hook", "Ein Einstieg, der ein Thema, eine Veränderung oder eine Situation sofort klar macht."),
+        ("2 · Story + Kontext", "Was ist passiert? Worum geht es dir dabei? Warum erzählst du es mir?"),
+        ("3 · Learning", "Was ist deine Erkenntnis? Was willst du mir mitgeben? In einem Satz."),
         ("4 · CTA", "Was darf dein Gegenüber jetzt tun, denken oder weitergeben?"),
     )
     for i, (title, text) in enumerate(steps):
         card(pdf, X + (i % 2) * 250, 620 - (i // 2) * 81, 231, 66, title, text)
     y = 440
-    y = labelled_field(pdf, "Mein Thema oder meine Situation", "aufbau_thema", y, 83)
     y = labelled_field(pdf, "Meine Hook", "aufbau_hook", y, 43)
+    y = labelled_field(pdf, "Meine Story + Kontext", "aufbau_story_kontext", y, 83)
     y = labelled_field(pdf, "Mein Learning in einem Satz", "aufbau_learning", y, 43)
     label(pdf, "Meine mögliche Einladung am Schluss", X, y)
     field(pdf, "aufbau_cta", X, y - 10, WIDTH, 46)
@@ -204,7 +204,7 @@ def build_middle(path):
     pdf.setFont("Raleway-Bold", 14.5)
     pdf.drawString(X, 523, "Drei saubere Einstiege")
     card(pdf, X, 499, 155, 165, "Mit einer Szene", "Du beginnst in einem Moment, der etwas zeigt.<br/><br/><b>„Im Gespräch sagte sie einen Satz, der mir seitdem nachgeht.“</b><br/><br/>Dann erzählst du, worum es ging und was du daraus mitgenommen hast.")
-    card(pdf, X + 167, 499, 155, 165, "Mit einer Reibung", "Du sprichst einen Gedanken aus, der nicht ganz glatt ist.<br/><br/><b>„Seit ich das anders mache, muss ich mich im Verkauf nicht mehr erklären.“</b><br/><br/>Danach zeigst du, was sich verändert hat.")
+    card(pdf, X + 167, 499, 155, 165, "Mit einer Veränderung", "Du sprichst einen Gedanken aus, der nicht ganz glatt ist.<br/><br/><b>„Seit ich das anders mache, muss ich mich im Verkauf nicht mehr erklären.“</b><br/><br/>Danach zeigst du, was sich verändert hat.")
     card(pdf, X + 334, 499, 155, 165, "Mit einem Problem", "Du nennst etwas, das viele kennen.<br/><br/><b>„Du erklärst dich ständig? Das liegt oft nicht am Angebot.“</b><br/><br/>Dann machst du deine Perspektive dazu auf.")
     paragraph(pdf, "Lass Clickbait und leere Superlative weg. Die Hook darf neugierig machen, aber dein Inhalt muss sie auch einlösen.", BODY, 301)
     card(pdf, X, 238, WIDTH, 80, "Prüffrage vor dem Aufnehmen", "Würde ich diesen Satz auch einer Kundin am Tisch sagen? Wenn ja, ist er meistens nah genug an deiner eigenen Sprache.")
@@ -212,13 +212,13 @@ def build_middle(path):
     pdf.showPage()
 
     # 13 · CTA
-    header(pdf, 13, "Deine Einladung", "So lädst du zum nächsten Schritt ein", "Ein CTA sagt Menschen, was sie nach deinem Beitrag tun können. Er darf konkret sein, ohne Druck zu machen.")
+    header(pdf, 13, "Deine Einladung", "So lädst du zum nächsten Schritt ein", "Ein Call-to-Action (CTA), auf Deutsch ein Handlungsaufruf, sagt Menschen, was sie nach deinem Beitrag tun können. Er darf konkret sein, ohne Druck zu machen.")
     card(pdf, X, 625, WIDTH, 60, "Eine Einladung pro Beitrag", "Sollen Menschen dir schreiben, sich weiter informieren oder etwas bestellen? Entscheide dich für einen nächsten Schritt und sag ihn verständlich.")
     pdf.setFillColor(PINK)
     pdf.setFont("Raleway-Bold", 14.5)
     pdf.drawString(X, 540, "Drei Beispiele")
-    card(pdf, X, 517, 155, 106, "Kauf", "„Vielleicht ist das gerade das Richtige für dich. Hier kannst du es bestellen.“")
-    card(pdf, X + 167, 517, 155, 106, "Direktnachricht", "„Schreib mir gern privat. Dann können wir darüber sprechen.“")
+    card(pdf, X, 517, 155, 106, "Kauf", "„Das ist gerade genau das Richtige für dich? Klick hier und du bist dabei.“")
+    card(pdf, X + 167, 517, 155, 106, "Direktnachricht", "„Schreib mir gern eine DM/PN. Dann schnacken wir drüber.“")
     card(pdf, X + 334, 517, 155, 106, "Anmeldung", "„Die Anmeldung ist offen. Bist du dabei?“")
     card(pdf, X, 385, WIDTH, 86, "Worauf du achten kannst", "Sag, was der nächste Schritt ist. Lass Spielraum, wenn eine Entscheidung Zeit braucht. Und wähle Wörter, die du auch im Gespräch benutzen würdest.")
     paragraph(pdf, "Ein CTA ist kein Pflichtsatz am Ende. Er gibt deinem Gegenüber Orientierung, wenn dein Inhalt gerade etwas bei ihm ausgelöst hat.", BODY, 257)
@@ -250,15 +250,6 @@ def build_middle(path):
     footer(pdf, 15)
     pdf.showPage()
 
-    # 16 · Content-Serien
-    header(pdf, 16, "Deine Serien", "Formate, die man wiedererkennt", "Eine Content-Serie hat einen wiederkehrenden Rahmen. Du musst nicht jedes Mal bei null anfangen, aber die Folgen bleiben trotzdem deine eigenen.")
-    card(pdf, X, 625, WIDTH, 59, "Woran du eine gute Serie erkennst", "Sie hat einen Namen, einen festen Ablauf und einen klaren Blick auf dein Thema. Menschen wissen nach zwei oder drei Folgen, was sie bei dir erwarten können.")
-    card(pdf, X, 535, WIDTH, 112, "1 · Viele denken bei [deinem Thema] ...", "<b>Der Rahmen:</b> Ein Mythos oder eine häufige Annahme. Du sagst, was daran nicht stimmt und wie du es siehst.<br/><br/><b>Mögliche Folgen:</b> „Viele denken, ...“ / „Das höre ich immer wieder: ...“ / „Was stattdessen hilft: ...“")
-    card(pdf, X, 407, WIDTH, 112, "2 · Neulich in meiner Arbeit ...", "<b>Der Rahmen:</b> Eine Situation aus deiner Praxis. Ausgangspunkt, dein Blick darauf, ein Learning für die Menschen, die dir zuhören.<br/><br/><b>Mögliche Folgen:</b> „Eine Kundin sagte zu mir ...“ / „Heute wurde mir wieder klar ...“ / „Diese Frage kam diese Woche dreimal ...“")
-    card(pdf, X, 279, WIDTH, 112, "3 · Der [dein Thema]-Check", "<b>Der Rahmen:</b> Du schaust auf einen konkreten Tipp, eine Idee oder ein Vorgehen und ordnest es fachlich ein.<br/><br/><b>Mögliche Folgen:</b> „Funktioniert das wirklich?“ / „Was ich daran verändern würde ...“ / „Drei Dinge, auf die ich dabei achte ...“")
-    paragraph(pdf, "Eine Serie muss nicht täglich erscheinen. Sie funktioniert, wenn du sie wieder aufgreifst, sobald dir ein passendes Thema begegnet.", BODY, 125)
-    footer(pdf, 16)
-    pdf.showPage()
     pdf.save()
 
 
@@ -267,8 +258,8 @@ def build_end(path):
     pdf.setTitle("easy yapping book")
     pdf.setAuthor("EXPERTENBUCH Akademie")
 
-    # 18 · Wochenplan
-    header(pdf, 18, "Deine Woche", "Dein Yapping-Wochenplan", "Sieben Tage, sieben mögliche Yappings. Trage ein, was du sagen möchtest, setze den Status und ergänze das Datum, wenn dein Yapping veröffentlicht ist.")
+    # 17 · Wochenplan
+    header(pdf, 17, "Deine Woche", "Dein Yapping-Wochenplan", "Sieben Tage, sieben mögliche Yappings. Trage ein, was du sagen möchtest, setze den Status und ergänze das Datum, wenn dein Yapping veröffentlicht ist.")
     columns = (
         (X, 58, "Tag"), (X + 60, 260, "Thema oder Anlass"),
         (X + 322, 112, "Status"), (X + 436, 83, "Veröffentlichungs-\nDatum"),
@@ -294,11 +285,11 @@ def build_end(path):
         status(pdf, f"plan_status_{row + 1}", X + 322, row_top, 112, 49)
         field(pdf, f"plan_datum_{row + 1}", X + 436, row_top, 83, 49, multiline=False, size=7.2, tooltip="Veröffentlichungs-Datum im Format TT.MM.")
     paragraph(pdf, "Der Status ist digital auswählbar. Das Veröffentlichungsdatum kannst du als TT.MM. eintragen – oder die Vorlage ausdrucken und mit der Hand nutzen.", SMALL, 104)
-    footer(pdf, 18)
+    footer(pdf, 17)
     pdf.showPage()
 
-    # 19 · Versprechen
-    header(pdf, 19, "Dein Versprechen", "Mein Yapping-Versprechen")
+    # 18 · Versprechen
+    header(pdf, 18, "Dein Versprechen", "Mein Yapping-Versprechen")
     paragraph(pdf, "30 Tage liegen hinter dir. Vielleicht war nicht jedes Yapping leicht. Aber du hast erlebt, dass du sprechen kannst, ohne dich zu verstellen. Halte fest, worauf du beim Yapping zurückkommen möchtest.", BODY, 683)
     pdf.setStrokeColor(PINK)
     pdf.setLineWidth(1.6)
@@ -321,7 +312,7 @@ def build_end(path):
     pdf.setFillColor(INK)
     pdf.setFont("Raleway", 12.3)
     pdf.drawString(X, 84, "Ich spreche so, dass ich mich selbst darin wiedererkenne.")
-    footer(pdf, 19)
+    footer(pdf, 18)
     pdf.showPage()
     pdf.save()
 
